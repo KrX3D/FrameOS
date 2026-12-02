@@ -1,6 +1,6 @@
 # Third-party software and sources
 
-FrameOS uses these libraries. All of them are licensed under the Apache License 2.0.
+FrameOS uses these libraries. Most are licensed under the Apache License 2.0; the SMB client brings a few under MIT-style licences.
 
 | Library | Version | License | Link |
 |---|---|---|---|
@@ -10,6 +10,11 @@ FrameOS uses these libraries. All of them are licensed under the Apache License 
 | AndroidX Media3 (ExoPlayer, UI) | 1.11.1 | Apache-2.0 | https://github.com/androidx/media |
 | Ktor server (core, CIO) | 3.6.2 | Apache-2.0 | https://github.com/ktorio/ktor |
 | Kotlin standard library, kotlinx.coroutines | 2.4.21 / via Compose | Apache-2.0 | https://kotlinlang.org |
+| smbj (SMB2/3 client) | 0.15.0 | Apache-2.0 | https://github.com/hierynomus/smbj |
+| asn-one (used by smbj) | 0.6.0 | Apache-2.0 | https://github.com/hierynomus/asn-one |
+| Bouncy Castle bcprov-jdk18on (used by smbj) | 1.85.2 | Bouncy Castle Licence (MIT-style) | https://www.bouncycastle.org/about/license/ |
+| MBassador (used by smbj) | 1.3.2 | MIT | https://github.com/bennidi/mbassador |
+| SLF4J API (used by smbj and Ktor) | 2.0.20 | MIT | https://www.slf4j.org |
 
 Build tools: Android Gradle Plugin 9.5.3, Gradle 9.9.3 (Apache-2.0).
 
