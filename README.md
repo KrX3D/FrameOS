@@ -29,24 +29,35 @@ Slideshow, SMB sync, Home Assistant, weather and system settings come in the nex
 ## Install (first time, over USB)
 
 1. Install ADB: download **Android SDK Platform-Tools** from <https://developer.android.com/tools/releases/platform-tools> (Windows, macOS, Linux) and unpack it.
-2. Connect the frame to the PC with a USB cable (data cable, not charge-only). Nothing needs to be enabled on the frame: ADB over USB is always on with this firmware.
+2. Connect the frame to the PC with a USB cable (data cable, not charge-only). Nothing needs to be enabled on the frame: ADB over USB is on with this firmware unless you turned it off in FrameOS (*Security*).
 3. Check the connection: `adb devices` must list a device starting with `XCPF10PF`.
-4. Download `FrameOS-x.y.z.apk` from [Releases](../../releases) and run `adb install -r FrameOS-x.y.z.apk`.
+4. Download `FrameOS-x.y.z.apk` from [Releases](../../releases), [check it](#check-a-download) and run `adb install -r FrameOS-x.y.z.apk`.
 5. Open FrameOS (or `adb shell am start -n de.krx.frameos/.MainActivity`), tab *Anpassungen / Adjustments*, and set FrameOS as the home screen.
 
 ## Updates
 
 - In FrameOS: tab *Update*, *Check for updates*. The download is installed only if its SHA-256 and the FrameOS release signature (`.sig`) are valid.
-- Without internet on the frame: enable the web page (tab *Web page*), open `http://<frame-ip>:8080` on a PC in the same network, enter the access code shown on the frame and upload the APK together with its `.sig` file.
-- Over USB: `adb install -r FrameOS-x.y.z.apk`.
+- Without internet on the frame: enable the web page (tab *Web page*), open `http://<frame-ip>:8080` on a PC in the same network, enter the access code shown on the frame and upload the APK together with its `.sig` file. The page turns itself off after 30 minutes. An older version has to be confirmed on the frame.
+- Over USB: [check the download](#check-a-download), then `adb install -r FrameOS-x.y.z.apk`.
+- When the frame is set up, turn USB debugging off in FrameOS (*Security*). *Diagnostics* shows who installed the current version.
 
 Each release has three files: `FrameOS-x.y.z.apk`, `FrameOS-x.y.z.apk.sig` (ECDSA P-256 signature) and `release.json` (version and SHA-256).
+
+### Check a download
+
+Android accepts any app signed with this firmware's public test key as a FrameOS update, so check the file yourself whenever you install over USB:
+
+1. Download the APK, its `.sig` file and [`release-pub.pem`](release-pub.pem) into one folder.
+2. Run `openssl dgst -sha256 -verify release-pub.pem -signature FrameOS-x.y.z.apk.sig FrameOS-x.y.z.apk`. It must print `Verified OK`. On Windows, Git Bash includes `openssl`.
+
+SHA-256 fingerprint of the key (`openssl pkey -pubin -in release-pub.pem -outform DER | openssl dgst -sha256`):
+`d38b96d816fc4847f367d8d6f7ecc6f0b4d4529007f55ba5d773976ab486f9fd`
 
 ## Recovery (Notfall)
 
 If FrameOS does not start, touch does not work after a restart, or you want the original state back:
 
-1. Install ADB and connect the frame as described under *Install*.
+1. Install ADB and connect the frame as described under *Install*. If USB debugging was turned off, turn it on first: FrameOS *Security*, or the developer options in the Android settings.
 2. Download the `recovery` folder of this repository.
 3. Run `recovery/recover.bat` (Windows, double-click) or `sh recovery/recover.sh` (Linux/macOS). Each step asks first:
    1. set another app as home screen,
