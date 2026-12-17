@@ -33,7 +33,7 @@ if ask "4) Restore the original media_codecs.xml (H.265 limit 1920x1080)?"; then
 fi
 
 if ask "5) Factory state: enable Uhale and the vendor apps again and set Uhale as home? (Uhale goes online with its cloud)"; then
-  "$ADB" shell 'pm enable com.zeasn.frame; cmd package install-existing com.example; for p in com.softwinner.dragonaging com.softwinner.dragonfire com.softwinner.fireplayer com.allwinner.batterytest; do pm enable $p; done; cmd package set-home-activity com.zeasn.frame/.base.ui.boot.BootTipsActivity'
+  "$ADB" shell 'remount /product >/dev/null 2>&1; rm -f /product/media/bootanimation.zip; pm enable com.zeasn.frame; cmd package install-existing com.example; for p in com.softwinner.dragonaging com.softwinner.dragonfire com.softwinner.fireplayer com.allwinner.batterytest; do pm enable $p; done; cmd package set-home-activity com.zeasn.frame/.base.ui.boot.BootTipsActivity'
 fi
 
 if ask "6) Restart the frame now?"; then
