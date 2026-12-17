@@ -20,7 +20,7 @@ Device list and background: [wesbos/photo-frame-dashboard – devices](https://g
 ## Status (0.0.x)
 
 - Diagnostics screen, hardware video test (Media3)
-- Expert options: touch fix, H.265 limit, vendor apps, USB file access, FrameOS as home screen; undoing them is on its own page behind a code shown on screen
+- Expert options: touch fix, H.265 limit, vendor apps, USB file access, FrameOS as home screen; each with Apply/Undo. Vendor apps, home screen, start logo and animation are on the page *Original state* behind a code shown on screen
 - Updates from the releases of this repository, checked with the FrameOS release signature
 - Optional web page on the home network (access code) for installing updates
 
@@ -67,7 +67,7 @@ If FrameOS does not start, touch does not work after a restart, or you want the 
    5. factory state: enable Uhale and the vendor apps, Uhale as home screen, original start animation and logo,
    6. restart.
 
-If FrameOS still runs: *Expert options* → *Undo changes* → *Undo all* returns the frame to its original state before you uninstall the app.
+If FrameOS still runs: *Expert options* → *Original state* → *Undo all* returns the frame to its original state before you uninstall the app.
 
 ## Sources and credits
 
