@@ -33,7 +33,7 @@ if ask "4) Restore the original media_codecs.xml (H.265 limit 1920x1080)?"; then
 fi
 
 if ask "5) Factory state: enable Uhale and the vendor apps again and set Uhale as home? (Uhale goes online with its cloud)"; then
-  "$ADB" shell 'remount /product >/dev/null 2>&1; rm -f /product/media/bootanimation.zip; pm enable com.zeasn.frame; cmd package install-existing com.example; for p in com.softwinner.dragonaging com.softwinner.dragonfire com.softwinner.fireplayer com.allwinner.batterytest; do pm enable $p; done; cmd package set-home-activity com.zeasn.frame/.base.ui.boot.BootTipsActivity'
+  "$ADB" shell 'remount /product >/dev/null 2>&1; rm -f /product/media/bootanimation.zip; B=/data/local/tmp/backup/xoro-logo.bin; P=/dev/block/by-name/bootloader; [ -s $B ] && [ $(sha256sum < $B | cut -c1-64) = 97fc31ff16eafb8f7130aa5b2f52de21a1fd14ff80e4cf99b33501f369d2420e ] && [ $(dd if=$P bs=512 count=8369 2>/dev/null | sha256sum | cut -c1-64) = ea4c14fcbf1cd24949ffc75a5043b32fb3d39c243cc170bb1b2c890b291cb2f8 ] && dd if=$B of=$P bs=512 seek=8369 conv=notrunc,fsync && echo XORO logo restored; pm enable com.zeasn.frame; cmd package install-existing com.example; for p in com.softwinner.dragonaging com.softwinner.dragonfire com.softwinner.fireplayer com.allwinner.batterytest; do pm enable $p; done; cmd package set-home-activity com.zeasn.frame/.base.ui.boot.BootTipsActivity'
 fi
 
 if ask "6) Restart the frame now?"; then
