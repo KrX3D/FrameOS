@@ -31,7 +31,7 @@ set /p a=4) Restore the original media_codecs.xml (H.265 limit 1920x1080)? [y/N]
 if /i "%a%"=="y" adb shell "B=/data/local/tmp/backup/vendor-media_codecs.xml.bak; [ -s $B ] || { echo no backup; exit 1; }; remount /vendor >/dev/null 2>&1; cp $B /vendor/etc/media_codecs.xml && chmod 644 /vendor/etc/media_codecs.xml && chcon u:object_r:vendor_configs_file:s0 /vendor/etc/media_codecs.xml && echo media_codecs.xml restored"
 
 set /p a=5) Factory state: enable Uhale and the vendor apps and set Uhale as home? (Uhale goes online with its cloud) [y/N] 
-if /i "%a%"=="y" adb shell "pm enable com.zeasn.frame; cmd package install-existing com.example; for p in com.softwinner.dragonaging com.softwinner.dragonfire com.softwinner.fireplayer com.allwinner.batterytest; do pm enable $p; done; cmd package set-home-activity com.zeasn.frame/.base.ui.boot.BootTipsActivity"
+if /i "%a%"=="y" adb shell "remount /product >/dev/null 2>&1; rm -f /product/media/bootanimation.zip; pm enable com.zeasn.frame; cmd package install-existing com.example; for p in com.softwinner.dragonaging com.softwinner.dragonfire com.softwinner.fireplayer com.allwinner.batterytest; do pm enable $p; done; cmd package set-home-activity com.zeasn.frame/.base.ui.boot.BootTipsActivity"
 
 set /p a=6) Restart the frame now? [y/N] 
 if /i "%a%"=="y" adb reboot
