@@ -64,7 +64,7 @@ If FrameOS does not start, touch does not work after a restart, or you want the 
    2. uninstall FrameOS,
    3. put back the boot fix (touch after restart),
    4. restore the original `media_codecs.xml`,
-   5. factory state: enable Uhale and the vendor apps, Uhale as home screen, original start animation,
+   5. factory state: enable Uhale and the vendor apps, Uhale as home screen, original start animation and logo,
    6. restart.
 
 If FrameOS still runs: tab *Adjustments*, *Undo all* returns the frame to its original state before you uninstall the app.
