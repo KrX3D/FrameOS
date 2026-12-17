@@ -20,7 +20,7 @@ Device list and background: [wesbos/photo-frame-dashboard – devices](https://g
 ## Status (0.0.x)
 
 - Diagnostics screen, hardware video test (Media3)
-- Adjustments tab: touch fix, H.265 limit, vendor apps, USB file access, FrameOS as home screen; each with Apply/Undo
+- Expert options: touch fix, H.265 limit, vendor apps, USB file access, FrameOS as home screen; undoing them is on its own page behind a code shown on screen
 - Updates from the releases of this repository, checked with the FrameOS release signature
 - Optional web page on the home network (access code) for installing updates
 
@@ -32,7 +32,7 @@ Slideshow, SMB sync, Home Assistant, weather and system settings come in the nex
 2. Connect the frame to the PC with a USB cable (data cable, not charge-only). Nothing needs to be enabled on the frame: ADB over USB is on with this firmware unless you turned it off in FrameOS (*Security*).
 3. Check the connection: `adb devices` must list a device starting with `XCPF10PF`.
 4. Download `FrameOS-x.y.z.apk` from [Releases](../../releases), [check it](#check-a-download) and run `adb install -r FrameOS-x.y.z.apk`.
-5. Open FrameOS (or `adb shell am start -n de.krx.frameos/.MainActivity`), tab *Anpassungen / Adjustments*, and set FrameOS as the home screen.
+5. Open FrameOS (or `adb shell am start -n de.krx.frameos/.MainActivity`), page *Expertenoptionen / Expert options*, and set FrameOS as the home screen.
 
 ## Updates
 
@@ -67,7 +67,7 @@ If FrameOS does not start, touch does not work after a restart, or you want the 
    5. factory state: enable Uhale and the vendor apps, Uhale as home screen, original start animation and logo,
    6. restart.
 
-If FrameOS still runs: tab *Adjustments*, *Undo all* returns the frame to its original state before you uninstall the app.
+If FrameOS still runs: *Expert options* → *Undo changes* → *Undo all* returns the frame to its original state before you uninstall the app.
 
 ## Sources and credits
 
