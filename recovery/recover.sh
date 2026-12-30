@@ -29,7 +29,7 @@ if ask "3) Put back the boot fix (touch after restart)?"; then
 fi
 
 if ask "4) Restore the original media_codecs.xml (H.265 limit 1920x1080)?"; then
-  "$ADB" shell 'B=/data/local/tmp/backup/vendor-media_codecs.xml.bak; [ -s $B ] || { echo "no backup at $B"; exit 1; }; remount /vendor >/dev/null 2>&1; cp $B /vendor/etc/media_codecs.xml && chmod 644 /vendor/etc/media_codecs.xml && chcon u:object_r:vendor_configs_file:s0 /vendor/etc/media_codecs.xml && echo "media_codecs.xml restored"'
+  "$ADB" shell 'B=/data/local/tmp/backup/vendor-media_codecs.xml.bak; [ -s $B ] || { echo "no backup at $B"; exit 1; }; remount /vendor >/dev/null 2>&1; F=/vendor/etc/media_codecs.xml; cp $B $F.new && chmod 644 $F.new && chcon u:object_r:vendor_configs_file:s0 $F.new && sync && mv $F.new $F && sync && echo "media_codecs.xml restored"'
 fi
 
 if ask "5) Factory state: enable Uhale and the vendor apps again and set Uhale as home? (Uhale goes online with its cloud)"; then
